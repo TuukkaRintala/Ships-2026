@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_y0baf")
+Description = "ID for a Chase state."
 metadata/_custom_type_script = "uid://ea55mph8np41"

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="TurnClosestSideAction" format=3 uid="uid://bk8lavkdhcy6a"]
+
+[ext_resource type="Script" uid="uid://bo4bdys1cffg" path="res://Code/Ship/EnemyAI/Actions/TurnClosestSideAction.cs" id="1_l7joi"]
+
+[resource]
+script = ExtResource("1_l7joi")
+metadata/_custom_type_script = "uid://bo4bdys1cffg"

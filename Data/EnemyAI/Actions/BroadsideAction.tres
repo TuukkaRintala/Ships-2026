@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="BroadsideAction" format=3 uid="uid://bfbo5uv13id7s"]
+
+[ext_resource type="Script" uid="uid://bjgbk2klbwmie" path="res://Code/Ship/EnemyAI/Actions/BroadsideAction.cs" id="1_0avcf"]
+
+[resource]
+script = ExtResource("1_0avcf")
+metadata/_custom_type_script = "uid://bjgbk2klbwmie"
