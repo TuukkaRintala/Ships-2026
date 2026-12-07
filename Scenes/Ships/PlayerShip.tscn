@@ -5,28 +5,66 @@
 [ext_resource type="Script" uid="uid://c1c0mhln5j3fk" path="res://Code/Ship/PlayerShip.cs" id="2_mc6rq"]
 [ext_resource type="Resource" uid="uid://dp7egbqp41vi2" path="res://Data/PlayerShipData.tres" id="3_nkep0"]
 [ext_resource type="PackedScene" uid="uid://28bsh6lqsv5x" path="res://Art/Models/GLB format/cannon.glb" id="5_nh35r"]
+[ext_resource type="PackedScene" uid="uid://cpnu1awam1r8a" path="res://Scenes/Ships/Healthbar.tscn" id="6_17ako"]
+[ext_resource type="Script" uid="uid://dhgemmr5vesl1" path="res://Code/Ship/Cannon.cs" id="6_v0yey"]
+[ext_resource type="AudioStream" uid="uid://bd2p2nxjlai6h" path="res://Audio/Sfx/Cannon/634488__kevp888__220504_1841_fr_cannonshot.mp3" id="7_ji362"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yky2d"]
 radius = 2.1430664
 height = 7.6814575
 
-[node name="SmallShip" unique_id=1755950333 instance=ExtResource("1_v5ojx")]
-script = ExtResource("2_mc6rq")
-_shipData = ExtResource("3_nkep0")
+[sub_resource type="ViewportTexture" id="ViewportTexture_s8xmf"]
+viewport_path = NodePath("HealthbarViewport")
 
-[node name="ship-small" parent="." index="0" unique_id=1519176473]
+[node name="SmallShip" unique_id=1755950333 node_paths=PackedStringArray("_rightCannon", "_leftCannon", "_healthbar") instance=ExtResource("1_v5ojx")]
+axis_lock_linear_y = true
+script = ExtResource("2_mc6rq")
+_rightCannon = NodePath("ship-small/cannon-right")
+_leftCannon = NodePath("ship-small/cannon-left")
+_shipData = ExtResource("3_nkep0")
+_healthbar = NodePath("HealthbarSprite")
+
+[node name="ship-small" parent="." index="0" unique_id=725521956]
 script = ExtResource("2_khmyu")
 _floatAmplitude = 0.25
 _rollFrequency = 0.5
 _rollAmplitude = 3.0
 
-[node name="cannon-right" parent="ship-small" index="3" unique_id=1527158219 instance=ExtResource("5_nh35r")]
+[node name="cannon-right" parent="ship-small" index="3" unique_id=1527158219 node_paths=PackedStringArray("_cannonsfx") instance=ExtResource("5_nh35r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.6642747, 2, -0.5338273)
+script = ExtResource("6_v0yey")
+_cannonsfx = NodePath("CannonSfx")
 
-[node name="cannon-left" parent="ship-small" index="4" unique_id=1517729634 instance=ExtResource("5_nh35r")]
+[node name="SpawnMarker" type="Marker3D" parent="ship-small/cannon-right" index="1" unique_id=53454075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.6576731, 0.82483673)
+
+[node name="Cooldown" type="Timer" parent="ship-small/cannon-right" index="2" unique_id=682731876]
+one_shot = true
+
+[node name="CannonSfx" type="AudioStreamPlayer3D" parent="ship-small/cannon-right" index="3" unique_id=2001757782]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.53382725, -2, -1.7861943)
+stream = ExtResource("7_ji362")
+
+[node name="cannon-left" parent="ship-small" index="4" unique_id=1517729634 node_paths=PackedStringArray("_cannonsfx") instance=ExtResource("5_nh35r")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7861943, 2, -0.5338273)
+script = ExtResource("6_v0yey")
+_cannonsfx = NodePath("CannonSfx")
+
+[node name="SpawnMarker" type="Marker3D" parent="ship-small/cannon-left" index="1" unique_id=1537577577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.6576731, 0.82483673)
+
+[node name="Cooldown" type="Timer" parent="ship-small/cannon-left" index="2" unique_id=8572439]
+one_shot = true
+
+[node name="CannonSfx" type="AudioStreamPlayer3D" parent="ship-small/cannon-left" index="3" unique_id=1920476553]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.53382725, -2, -1.7861943)
+stream = ExtResource("7_ji362")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1578451913]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.9287008, -0.12185669)
 shape = SubResource("CapsuleShape3D_yky2d")
 debug_color = Color(0.8276356, 0.0015378738, 0.9516199, 0.41960785)
+
+[node name="HealthbarSprite" parent="." index="2" unique_id=512893937 instance=ExtResource("6_17ako")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.584251, 0)
+texture = SubResource("ViewportTexture_s8xmf")

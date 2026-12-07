@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cpnu1awam1r8a"]
+
+[ext_resource type="Script" uid="uid://cuphwe52cj458" path="res://Code/Ship/Healthbar.cs" id="1_cuohe"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_w8ckj"]
+viewport_path = NodePath("HealthbarViewport")
+
+[sub_resource type="Gradient" id="Gradient_s7cvq"]
+offsets = PackedFloat32Array(0, 0.2012987, 0.77272725, 0.97402596)
+colors = PackedColorArray(0.5254902, 0, 0, 1, 0.87038726, 2.8878452e-07, 1.2513996e-06, 1, 0.87058824, 0, 0, 1, 0.5267931, 1.7928704e-06, 2.8878452e-07, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vxetr"]
+gradient = SubResource("Gradient_s7cvq")
+width = 100
+
+[sub_resource type="Gradient" id="Gradient_cuohe"]
+offsets = PackedFloat32Array(0, 0.2012987, 0.7922078, 0.97402596)
+colors = PackedColorArray(0, 0.27450982, 0, 1, 0, 0.4992646, 0, 1, 0, 0.49803922, 0, 1, 5.8358535e-07, 0.27337572, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ulppm"]
+gradient = SubResource("Gradient_cuohe")
+width = 100
+
+[node name="HealthbarSprite" type="Sprite3D" unique_id=512893937]
+billboard = 1
+texture = SubResource("ViewportTexture_w8ckj")
+script = ExtResource("1_cuohe")
+
+[node name="HealthbarViewport" type="SubViewport" parent="." unique_id=557681841]
+transparent_bg = true
+size = Vector2i(300, 50)
+
+[node name="Healthbar" type="TextureProgressBar" parent="HealthbarViewport" unique_id=596009612]
+custom_minimum_size = Vector2(100, 50)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture1D_vxetr")
+texture_progress = SubResource("GradientTexture1D_ulppm")
