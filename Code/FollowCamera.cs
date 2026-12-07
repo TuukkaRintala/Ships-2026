@@ -18,6 +18,8 @@ namespace GA.Ships
 			{
 				GD.PrintErr("FollowCamera: Target is not assigned.");
 			}
+
+			CallDeferred("Initialize");
 		}
 
 		public override void _Process(double delta)
@@ -75,6 +77,16 @@ namespace GA.Ships
 			);
 
 			return -offset * distance;
+		}
+
+		private void NullTarget()
+		{
+			_target = null;
+		}
+
+		private void Initialize()
+		{
+			Level.Current.Player.Healthbar.Death += NullTarget;
 		}
 	}
 }

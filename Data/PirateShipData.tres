@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_kd0qt")
 MovementSpeed = 6.0
-RotationSpeed = 90.0
-Acceleration = 3.0
-Deceleration = 2.0
+RotationSpeed = 60.0
+Acceleration = 2.0
+Deceleration = 1.5
 metadata/_custom_type_script = "uid://bqxq3qvijcovc"

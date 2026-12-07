@@ -32,18 +32,21 @@ namespace GA.Ships
 
 		public override void _Process(double delta)
 		{
-			CurrentState.UpdateState(_owner, GA.Ships.ProcessMode.Frame, (float)delta);
-			foreach (var targetStateID in CurrentState.TryTransitioning(_owner))
+			if (!_owner.Dead)
 			{
-				if (targetStateID != null)
+				CurrentState.UpdateState(_owner, GA.Ships.ProcessMode.Frame, (float)delta);
+				foreach (var targetStateID in CurrentState.TryTransitioning(_owner))
 				{
-					if (ChangeState(targetStateID))
+					if (targetStateID != null)
 					{
-						break;
-					}
-					else
-					{
-						GD.PushWarning($"Can't transition from {CurrentState.ID} to {targetStateID}");
+						if (ChangeState(targetStateID))
+						{
+							break;
+						}
+						else
+						{
+							GD.PushWarning($"Can't transition from {CurrentState.ID} to {targetStateID}");
+						}
 					}
 				}
 			}
@@ -51,7 +54,10 @@ namespace GA.Ships
 
 		public override void _PhysicsProcess(double delta)
 		{
-			CurrentState.UpdateState(_owner, GA.Ships.ProcessMode.PhysicsFrame, (float)delta);
+			if (!_owner.Dead)
+			{
+				CurrentState.UpdateState(_owner, GA.Ships.ProcessMode.PhysicsFrame, (float)delta);
+			}
 		}
 
 		public bool ChangeState(AIStateID targetStateID)

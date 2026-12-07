@@ -84,3 +84,4 @@ _initialStateID = ExtResource("9_d6dxf")
 [node name="HealthbarSprite" parent="." index="3" unique_id=512893937 instance=ExtResource("14_w8ckj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.66, 0)
 texture = SubResource("ViewportTexture_huokx")
+_maxHealth = 60.0

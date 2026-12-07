@@ -174,7 +174,7 @@ namespace GA.Ships
 			_dead = true;
 
 			Healthbar.Visible = false;
-			
+
 			SetCollisionMaskValue(1, false);
 
 			AxisLockLinearY = false;
