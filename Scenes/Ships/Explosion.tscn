@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cxodpkym6twk0"]
+
+[ext_resource type="Script" uid="uid://bhpheobjgy8ir" path="res://Code/Ship/Explosion.cs" id="1_l7b4d"]
+[ext_resource type="AudioStream" uid="uid://cbyicofqgect0" path="res://Audio/Sfx/Cannon/Impact.mp3" id="2_qekmb"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_83opx"]
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -8, 0)
+scale_min = 0.19999999
+scale_max = 0.19999999
+
+[sub_resource type="Curve" id="Curve_w378h"]
+_data = [Vector2(0, 0), 0.0, 6.4719133, 0, 0, Vector2(0.2888889, 0.9887641), 0.0, 0.0, 0, 0, Vector2(0.8166667, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.011235952), -16.179794, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qekmb"]
+emission_enabled = true
+emission = Color(0.8235294, 0.5254902, 0, 1)
+emission_energy_multiplier = 4.0
+use_particle_trails = true
+
+[sub_resource type="TubeTrailMesh" id="TubeTrailMesh_oeu58"]
+material = SubResource("StandardMaterial3D_qekmb")
+radius = 0.1
+radial_steps = 3
+sections = 2
+section_length = 0.001
+section_rings = 2
+curve = SubResource("Curve_w378h")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vxetr"]
+spread = 180.0
+initial_velocity_max = 2.0
+angular_velocity_min = -1.0000161
+angular_velocity_max = 0.9999839
+gravity = Vector3(0, 3, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(0.8, 0.8, 0.8)
+scale_3d_max = Vector3(0.8, 0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7b4d"]
+transparency = 1
+albedo_color = Color(0.44705883, 0.44705883, 0.44705883, 0.31764707)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_l7b4d"]
+material = SubResource("StandardMaterial3D_l7b4d")
+radius = 0.25
+height = 0.55
+radial_segments = 5
+rings = 3
+
+[node name="Explosion" type="GPUParticles3D" unique_id=563860686 node_paths=PackedStringArray("_smoke", "_sfx")]
+emitting = false
+amount = 16
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.75
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_83opx")
+draw_pass_1 = SubResource("TubeTrailMesh_oeu58")
+script = ExtResource("1_l7b4d")
+_smoke = NodePath("Smoke")
+_sfx = NodePath("Sfx")
+
+[node name="Smoke" type="GPUParticles3D" parent="." unique_id=998796628]
+emitting = false
+amount = 12
+one_shot = true
+explosiveness = 0.79
+process_material = SubResource("ParticleProcessMaterial_vxetr")
+draw_pass_1 = SubResource("CapsuleMesh_l7b4d")
+
+[node name="Sfx" type="AudioStreamPlayer3D" parent="." unique_id=1475740236]
+stream = ExtResource("2_qekmb")
+
+[connection signal="finished" from="Sfx" to="." method="OnFinished"]

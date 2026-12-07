@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://bdku0qvb2xu5n" path="res://Scenes/Level.cs" id="1_2h8qs"]
 [ext_resource type="Shader" uid="uid://dx4twvubxah28" path="res://Shaders/Water.gdshader" id="1_q12u6"]
 [ext_resource type="Material" uid="uid://dphq8pe50k7d8" path="res://Art/Rocks/Rocks022_1K-PNG.tres" id="2_joc8x"]
+[ext_resource type="PackedScene" uid="uid://by7uxqy4pylsu" path="res://Scenes/Ships/Cannonball.tscn" id="2_ulvkb"]
+[ext_resource type="PackedScene" uid="uid://cxodpkym6twk0" path="res://Scenes/Ships/Explosion.tscn" id="3_fh0sh"]
 [ext_resource type="Texture2D" uid="uid://c2dkki4dqclrm" path="res://Art/Sky/Epic_BlueSunset_EquiRect_flat.png" id="3_joc8x"]
 [ext_resource type="PackedScene" uid="uid://caq3f85l6qtpy" path="res://Scenes/LevelObjects/GrassyIsland.tscn" id="4_kylad"]
 [ext_resource type="PackedScene" uid="uid://3xd5f0kya1ow" path="res://Scenes/LevelObjects/RockyIsland.tscn" id="5_bdlbp"]
@@ -81,6 +83,8 @@ size = Vector2(100, 100)
 
 [node name="Level" type="Node3D" unique_id=1271523175]
 script = ExtResource("1_2h8qs")
+_cannonballScene = ExtResource("2_ulvkb")
+_explosionScene = ExtResource("3_fh0sh")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1710482563]
 transform = Transform3D(-0.045941114, 0.9987228, -0.021028548, -0.8690383, -0.02957713, 0.49386, 0.49260733, 0.040962845, 0.869287, 0, 33.63716, 0)
@@ -600,7 +604,7 @@ MovementCost = 5
 Priority = 10
 
 [node name="SmallShip" parent="." unique_id=1755950333 instance=ExtResource("18_jgorv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.292449, -0.5441879, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.292449, -0.5441879, -18.86245)
 
 [node name="SmallPirateShip" parent="." unique_id=1141487921 node_paths=PackedStringArray("_patrolPath") instance=ExtResource("19_q1ws5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33.58643)

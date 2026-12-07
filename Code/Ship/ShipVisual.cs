@@ -17,6 +17,7 @@ namespace GA.Ships
 		private float _time = 0.0f;
 		private Vector3 _neutralPosition = Vector3.Zero;
 		private Vector3 _neutralRotation = Vector3.Zero;
+		private ShipBase _ship = null;
 
 		public override void _EnterTree()
 		{
@@ -30,11 +31,34 @@ namespace GA.Ships
 			Position = _neutralPosition;
 		}
 
+		public override void _Ready()
+		{
+			Node3D parent = GetParent<Node3D>();
+			if (parent is ShipBase ship)
+			{
+				_ship = ship;
+			}
+		}
+
 		public override void _Process(double delta)
 		{
 			_time += (float)delta;
-			AnimatePosition();
-			AnimateRotation();
+
+			if (!_ship.Dead)
+			{
+				AnimatePosition();
+				AnimateRotation();
+			}
+			else
+			{
+				GlobalPosition += Vector3.Down * (float)delta;
+				AnimateRotation();
+
+				if (GlobalPosition.Y < -20)
+				{
+					_ship.QueueFree();
+				}
+			}
 		}
 
 		private void AnimateRotation()
