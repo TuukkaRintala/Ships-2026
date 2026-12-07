@@ -23,6 +23,16 @@ namespace GA.Ships
 				return false;
 			}
 
+			if (player.Dead)
+			{
+				if (InvertDecision)
+				{
+					return true;
+				}
+				
+				return false;
+			}
+
 			float distanceSqr = ship.GlobalPosition.DistanceSquaredTo(player.GlobalPosition);
 			bool decision = distanceSqr <= DetectionRangeSqr;
 

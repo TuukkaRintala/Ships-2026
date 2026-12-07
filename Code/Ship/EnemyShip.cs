@@ -9,6 +9,8 @@ namespace GA.Ships
 	public partial class EnemyShip : ShipBase
 	{
 		[Export] private PatrolPath _patrolPath = null;
+		[Export] private Cannon _rightCannon = null;
+		[Export] private Cannon _leftCannon = null;
 
 		#region Pathfinding
 		private float _pathfindingTimer = 0;
@@ -26,6 +28,9 @@ namespace GA.Ships
 		public EnemyBrain Brain { get; private set; } = null;
 
 		public PatrolPath PatrolPath => _patrolPath;
+
+		public Cannon LeftCannon => _leftCannon;
+		public Cannon RightCannon => _rightCannon;
 
 		public bool IsPatrolPathValid
 		{
@@ -86,6 +91,15 @@ namespace GA.Ships
 			else
 			{
 				GD.PushError("Brain for the enemy ship can't be found!");
+			}
+
+			if (Healthbar != null)
+			{
+				Healthbar.Death += Death;
+			}
+			else
+			{
+				GD.PushError($"Healthbar at {GetPath()} not found!");
 			}
 		}
 
@@ -153,6 +167,17 @@ namespace GA.Ships
 			_pathfindingTimer = 0;
 			CurrentPathfindingDirection = Vector3.Zero;
 			CurrentWaypointIndex = 0;
+		}
+
+		private void Death()
+		{
+			_dead = true;
+
+			Healthbar.Visible = false;
+			
+			SetCollisionMaskValue(1, false);
+
+			AxisLockLinearY = false;
 		}
 	}
 }

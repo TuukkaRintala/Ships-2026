@@ -1,0 +1,63 @@
+[gd_scene format=4 uid="uid://by7uxqy4pylsu"]
+
+[ext_resource type="Texture2D" uid="uid://ttfm1nib6nql" path="res://Art/Models/GLB format/Textures/colormap.png" id="1_grx27"]
+[ext_resource type="Script" uid="uid://c5vnp2f1vg0u5" path="res://Code/Ship/Cannonball.cs" id="1_ngarc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uy1qp"]
+resource_name = "colormap"
+cull_mode = 2
+albedo_texture = ExtResource("1_grx27")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_la6uc"]
+_surfaces = [{
+"aabb": AABB(-0.31860393, -0.335, -0.2759191, 0.63720787, 0.67, 0.5518382),
+"format": 34896613377,
+"index_count": 144,
+"index_data": PackedByteArray("AwAIAAkACQAIAA4ACwAOAAgACQAOAA8ADwAOAAsABwAJAA8AEAAJAAcAEAADAAkAEQAHAA8AEAAHABEADwAEABEACwAEAA8AEQAGABAAAwAQAAYAAQARAAQABgARAAEABAALAAIAAQASAAYABAATAAEAAgATAAQAFAABABMAEgABABQAEwAFABQABgAVAAMAFQAGABIAAwAVABYAFgAIAAMACAAWAAsACwAWAAoACgAWABUACgACAAsAEgAAABUAFQAAAAoAFAAMABIAFwAAABIAEgAMABcAGAAKAAAAAgAKABgAAAAXABgADAAUAA0ADAANABcAFwANABgAFAAFAA0AGAAZAAIADQAZABgADQAFABkAEwACABkAGQAFABMA"),
+"lods": [0.112570085, PackedByteArray("AwAIAAkAAwAAAAgABgAAAAMABgADAAkACgAIAAAABgAJAAcACQAIAAsACwAIAAoABwAJAAQACQALAAQABgAHAAEAAQAHAAQAAAAGAAwAAQAMAAYAAAAMAAoABAAFAAEABAALAAIAAgAFAAQACgACAAsAAQAFAA0ADAABAA0ADQAFAAIADAANAAoADQACAAoA"), 0.30925703, PackedByteArray("AAABAAUABAAFAAEAAQAAAAYAAgAFAAQAAAAFAAIAAQAHAAQABgAHAAEABwACAAQABgAAAAMABgADAAcAAgADAAAABwADAAIA"), 0.46388555, PackedByteArray("AAABAAIAAQAAAAMAAgADAAAAAwAEAAEAAgABAAQABAADAAIA")],
+"name": "colormap",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 26,
+"vertex_data": PackedByteArray("/z9xWAAAAAD/P3FY//8AAP//cVj/fwAAcViM5+QwAAD/v42n//8AAI2nchgazwAAAACNp/9/AABxWIznGs8AAI2njOfkMAAA/3////9/AAD/v3FYAAAAAP//jaf/fwAA5DByGP9/AAD/fwAA/38AABrPjOf/fwAAjaeM5xrPAADkMIzn/38AAP8/jaf//wAAAABxWP9/AAD/v3FY//8AAHFYchgazwAA/z+NpwAAAAD/v42nAAAAAHFYchjkMAAAjadyGOQwAAAaz3IY/38AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_x0lro"]
+resource_name = "cannon-ball_cannon-ball"
+_surfaces = [{
+"aabb": AABB(-0.31860393, -0.335, -0.2759191, 0.63720787, 0.67, 0.5518382),
+"attribute_data": PackedByteArray("/1fo5/9X6Of/V+jn/1dJy/9XFdj/V7X0/1cV2P9XScv/V0nL/1dlxv9X6Of/VxXY/1e19P9XmPn/V7X0/1eY+f9XtfT/V7X0/1e19P9XmPn/V7X0/1dJy/9XZcb/V0nL/1dlxv9XScv/V5j5/1e19P9XtfT/V5j5/1e19P9XtfT/V7X0/1eY+f9XScv/V0nL/1dlxv9XZcb/V0nL/1dJy/9XZcb/V0nL/1dJy/9XtfT/V7X0/1fo5/9XtfT/V7X0/1dJy/9XScv/VxXY/1fo5/9X6Of/VxXY/1cV2P9X6Of/VxXY/1cV2P9XFdj/V+jn/1fo5/9XScv/VxXY/1cV2P9XScv/V7X0/1fo5/9X6Of/V7X0/1e19P9XtfT/V+jn/1fo5/9XFdj/V0nL/1dJy/9XScv/VxXY/1cV2P9XScv/V0nL/1cV2P9XFdj/V0nL/1fo5/9X6Of/VxXY/1cV2P9X6Of/V7X0/1e19P9X6Of/VxXY/1cV2P9X6Of/V+jn/1fo5/9X6Of/V7X0/1e19P9X6Of/V+jn/1cV2P9XFdj/VxXY/1cV2P9XScv/V0nL"),
+"format": 34896613399,
+"index_count": 144,
+"index_data": PackedByteArray("AwAIAAkADAAOAA0ADwAQABEAEgATABQAFQAWAAcAFwAYABkAGgAFABsAHAAdAB4AHwAgACEAIgAjACQAJQAmACcAKAApACoAAgAKACsAKwAsAAIALQAuAC8ALwABAC0AMAAxAAsACwAEADAAMgAzADQANAA1ADIANgAAADcANwA4ADYAOQA6ADsAOwA8ADkAPQA+AD8APwBAAD0AQQBCAEMAQwBEAEEARQBGAEcARwBIAEUASQAGAEoASgBLAEkATABNAE4ATgBPAEwAUABRAFIAUgBTAFAAVABVAFYAVgBXAFQAWABZAFoAWgBbAFgAXABdAF4AXgBfAFwAYABhAGIAYgBjAGAAZABlAGYAZgBnAGQAaABpAGoAagBrAGgA"),
+"lods": [0.112570085, PackedByteArray("AwAIAAkAAwAAAAgABgAAAAMABgADAAkACgAIAAAABgAJAAcACQAIAAsACwAIAAoABwAJAAQACQALAAQABgAHAAEAAQAHAAQAAAAGAAwAAQAMAAYAAAAMAAoABAAFAAEABAALAAIAAgAFAAQACgACAAsAAQAFAA0ADAABAA0ADQAFAAIADAANAAoADQACAAoA"), 0.30925703, PackedByteArray("AAABAAUABAAFAAEAAQAAAAYAAgAFAAQAAAAFAAIAAQAHAAQABgAHAAEABwACAAQABgAAAAMABgADAAcAAgADAAAABwADAAIA"), 0.46388555, PackedByteArray("AAABAAIAAQAAAAMAAgADAAAAAwAEAAEAAgABAAQABAADAAIA")],
+"material": SubResource("StandardMaterial3D_uy1qp"),
+"name": "colormap",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 108,
+"vertex_data": PackedByteArray("/z9xWAAA5uv/P3FY//9OmP//cVj/fwXCcViM5+QwCvT/v42n///rmY2nchgaz3CvAACNp/9/KMBxWIznGs9wr42njOfkMAr0/3////9/////v3FYAAAD6v//jaf/fyjA5DByGP9/DcL/fwAA/39KynFYchgaz3Cv/38AAP9/jOIaz3IY/3/ozo2nchjkMATm5DByGP9/6M7/fwAA/3+M4nFYchjkMATm5DCM5/9/DcL/f////39KynFYjOcaz1Go/3////9//7+Np4znGs9RqP9/AAD/f0rKGs9yGP9/DcJxWHIY5DAK9P9/AAD/f///jadyGOQwCvRxWHIYGs9RqI2nchgaz1Go/38AAP9//7/kMIzn/3/oznFYjOfkMATm/3////9/jOL/f////3+M4o2njOfkMATmGs+M5/9/6M7/f////39KyhrPjOf/fw3CjaeM5xrPcK+Np3IY5DAE5hrPchj/f+jO/79xWP//TpiNp3IYGs9RqHFYchgaz1GojaeM5xrPcK8az4zn/38Nwv+/jaf//06Y/79xWP//Tpj/P3FY//9OmP8/jaf//06Y/z+NpwAA5uv/v3FYAADm6/+/jacAAObr/7+Np///65n//42n/38owP//cVj/fyjA/79xWP//65mNp4znGs9RqP+/jaf//06Y/z+Np///TphxWIznGs9RqHFYchjkMATm/z9xWAAAA+oAAHFY/38FwuQwchj/f+jOcVhyGBrPcK/kMHIY/38NwgAAcVj/fyjA/z9xWP//65n/P42n///rmeQwjOf/fw3CcViM5xrPcK9xWIzn5DAK9P8/jacAAObr/7+NpwAA5uuNp4zn5DAK9I2njOfkMATm/7+NpwAAA+r//42n/38FwhrPjOf/f+jOAABxWP9/BcL/P3FYAAAD6v8/jacAAAPqAACNp/9/BcL/P3FYAADm63FYchjkMAr0jadyGOQwCvT/v3FYAADm6///jaf/fwXC/7+NpwAAA+r/v3FYAAAD6v//cVj/fwXC/79xWP//65n//3FY/38owBrPchj/fw3CjadyGBrPcK//P3FY///rmQAAcVj/fyjAAACNp/9/KMD/P42n///rmQAAjaf/fwXC/z+NpwAAA+pxWIzn5DAE5uQwjOf/f+jOEJaB+zFSfsbCeXYcOnl40H67GR7yUL1VopYB4wyvQap5UMUG/3//v5pzFBn8nKMWKD/Z0Ewil8RCKvLQU2NVTgJwlzoIZ1M3Z0UC8KkxUuOrSAfnJa8ov2a7S6Ll41Sq////f6rV5WOYRLNd2VDWQIWvOfn/f/8/xIaGL1QqGZwZHKpVAAD/f/yPZ8X2mKvIq5ypsVXOrBxTt/cYl7r8D7LdZzvWwCUvvNUMLwhnUzcCcJc6f0bNLRkcqlVUKhmcvNUML9bAJS/NrYA5f0bNLTFSfsZ/uTHSgnvu6XyEEBbuaX0EfrsZHvycoxZcaf0c5mF+O6rV5WPNrYA5f7kx0uXjVKqrSAfn6maa84hjwvlnRQLwQiry0Cg/2dACY1vpgETl4RiegMQlryi/DK9Bqjp5eNCCe+7p7ml9BHlQxQZTt/cYFJlkDHacPAaXuvwPiGPC+epmmvNkjOrmPIaI4xCWgfuFrzn5xIaGL3yEEBZ2nDwGFJlkDJpzFBnCeXYc5mF+O1xp/RzZUNZA8lC9VYBE5eECY1vpopYB4xiegMQ8hojjZIzq5vaYq8j8j2fF")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_la6uc")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ngarc"]
+radius = 0.335
+
+[node name="Cannonball" type="RigidBody3D" unique_id=1761588951 node_paths=PackedStringArray("_flightTime")]
+script = ExtResource("1_ngarc")
+_flightTime = NodePath("Timer")
+
+[node name="cannon-ball" type="MeshInstance3D" parent="." unique_id=1767942286]
+mesh = SubResource("ArrayMesh_x0lro")
+
+[node name="CannonballCollision" type="CollisionShape3D" parent="." unique_id=1304932932]
+shape = SubResource("SphereShape3D_ngarc")
+
+[node name="Timer" type="Timer" parent="." unique_id=1936384393]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
+[connection signal="timeout" from="Timer" to="." method="OnFlightTimerTimeout"]

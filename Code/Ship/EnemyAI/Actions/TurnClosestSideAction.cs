@@ -7,7 +7,7 @@ namespace GA.Ships
     {
         private const float DistanceMarginSqr = 0.1f;
 
-        [Export] private float _turnSpeedMultiplyer = 1;
+        [Export] private float _turnSpeedMultiplyer = 0.6f;
 
         public override void Act(EnemyShip ship, float deltaTime)
         {
@@ -22,8 +22,6 @@ namespace GA.Ships
 
             Vector3 toTarget = targetPosition - ship.GlobalPosition;
             toTarget.Y = 0;
-
-            // GD.Print($"{forward}");
 
             if (toTarget.LengthSquared() < DistanceMarginSqr)
             {
@@ -54,7 +52,7 @@ namespace GA.Ships
             // Find the square length of vectors from normals to target position
             // - normal vector + target position lengthsqr
             // - (-normal vector) + target position lengthsqr
-            // abs of both, smaller is where we turn.
+            // Smaller is where we turn.
 
             Vector3 normalToTarget = toTarget - normal;
             Vector3 oppositeNormalToTarget = toTarget - (-normal);
@@ -64,14 +62,10 @@ namespace GA.Ships
                 normal = -normal;
             }
 
-            // toTarget = normal - forward;
-
-            // GD.Print(toTarget);
 
             float targetYaw = Mathf.Atan2(toTarget.X, toTarget.Z);
             float currentYaw = Mathf.Atan2(normal.X, normal.Z);
 
-            // GD.Print($"target yaw : {targetYaw} current yaw : {currentYaw}");
             float delta = Mathf.Wrap(targetYaw - currentYaw, -Mathf.Pi, Mathf.Pi);
 
             float maxTurn = Mathf.DegToRad(ship.ShipData.RotationSpeed * _turnSpeedMultiplyer * deltaTime);

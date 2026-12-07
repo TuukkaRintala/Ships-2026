@@ -16,6 +16,9 @@ namespace GA.Ships
 
 		[Export] private NavigationGrid _grid = null;
 
+		[Export] private PackedScene _cannonballScene = null;
+		[Export] private PackedScene _explosionScene = null;
+
 		private PathDebugDrawer _pathVisualizer = null;
 
 		private PlayerShip _player = null;
@@ -33,6 +36,18 @@ namespace GA.Ships
 			get { return _grid; }
 		}
 
+		public CannonballPool CannonballPool
+		{
+			get;
+			private set;
+		}
+
+		public ExplosionPool ExplosionPool
+		{
+			get;
+			private set;
+		}
+
 		public Level()
 		{
 			_current = this;
@@ -48,6 +63,24 @@ namespace GA.Ships
 			Pathfinder = new Pathfinder(_grid);
 
 			_pathVisualizer = this.GetNode<PathDebugDrawer>();
+
+			if (_cannonballScene == null)
+			{
+				GD.PushError("Cannonball scene not found!");
+			}
+			else
+			{
+				CannonballPool = new CannonballPool(_cannonballScene, 10);
+			}
+
+			if (_explosionScene == null)
+			{
+				GD.PushError("Explosion scene not found!");
+			}
+			else
+			{
+				ExplosionPool = new ExplosionPool(_explosionScene, 10);
+			}
 		}
 
 		public void DrawPath(IList<Vector3> path)
